@@ -1,0 +1,27 @@
+# env
+.env
+*.env
+.env.local
+.env.*.local
+
+# composer
+**/vendor/
+composer.phar
+
+# node (au cas ou)
+**/node_modules/
+
+# logs
+*.log
+var/log/*
+
+# cache symfony
+var/cache/*
+
+# editeur
+.vscode/
+.idea/
+
+# windows
+Thumbs.db
+desktop.ini

@@ -1,0 +1,2 @@
+# toutes les urls /api/xxx tombent sur ce proxy
+FallbackResource /api/index.php

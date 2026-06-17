@@ -1,0 +1,11 @@
+[
+    {"id": 1, "slug": "menus", "nom": "Menus"},
+    {"id": 2, "slug": "burgers", "nom": "Burgers"},
+    {"id": 3, "slug": "boissons", "nom": "Boissons"},
+    {"id": 4, "slug": "frites", "nom": "Frites"},
+    {"id": 5, "slug": "encas", "nom": "Encas"},
+    {"id": 6, "slug": "desserts", "nom": "Desserts"},
+    {"id": 7, "slug": "sauces", "nom": "Sauces"},
+    {"id": 8, "slug": "salades", "nom": "Salades"},
+    {"id": 9, "slug": "wraps", "nom": "Wraps"}
+]

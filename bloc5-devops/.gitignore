@@ -1,0 +1,13 @@
+.env
+.env.local
+*.env.local
+
+# données mysql en local
+data/
+
+# logs
+logs/
+*.log
+
+# dossier vendor symfony
+vendor/

@@ -1,0 +1,67 @@
+services:
+
+  db:
+    image: mysql:8.0
+    container_name: wakdo_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD requis (cf .env)}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASS}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker/mysql-init:/docker-entrypoint-initdb.d
+    networks:
+      - wakdo_net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "--silent"]
+      interval: 5s
+      retries: 12
+
+  frontend:
+    build:
+      context: ../bloc1-frontend
+      dockerfile: ../bloc5-devops/docker/Dockerfile.frontend
+    container_name: wakdo_front
+    restart: unless-stopped
+    networks:
+      - wakdo_net
+
+  backend:
+    build:
+      context: ../bloc2-backend
+      dockerfile: ../bloc5-devops/docker/Dockerfile.backend
+    container_name: wakdo_back
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - wakdo_net
+
+  nginx:
+    image: nginx:alpine
+    container_name: wakdo_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - wakdo_net
+
+volumes:
+  db_data:
+
+networks:
+  wakdo_net:
+    driver: bridge

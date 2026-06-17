@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Borne de commande Wakdo - choisissez vos menus, composez votre repas et passez commande directement.">
+    <title>Wakdo - Commander</title>
+    <link rel="icon" href="data/img/favicon.png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Toastify pour les notifs (lib externe) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+</head>
+<body>
+
+<div id="overlay-type" class="overlay-type">
+    <div class="choix-container">
+        <h2>Bienvenue chez Wakdo</h2>
+        <p>Comment souhaitez-vous commander ?</p>
+        <div class="choix-boutons">
+            <button onclick="demarrer('sur_place')" class="btn-choix" aria-label="Commander sur place">
+                <img src="data/img/sur-place.png" alt="" onerror="this.style.display='none'">
+                <span>Sur place</span>
+            </button>
+            <button onclick="demarrer('emporter')" class="btn-choix" aria-label="Commander à emporter">
+                <img src="data/img/emporter.png" alt="" onerror="this.style.display='none'">
+                <span>À emporter</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="app" style="display:none">
+
+    <header>
+        <div class="logo">WAKDO</div>
+        <div class="header-right">
+            <span id="type-commande-label"></span>
+            <button class="btn-panier" onclick="togglePanier()" aria-label="Ouvrir le panier">
+                Panier <span id="nb-articles" aria-live="polite">0</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="layout">
+
+        <nav id="nav-categories">
+            <ul id="liste-cats"></ul>
+        </nav>
+
+        <main id="zone-produits">
+            <h2 id="titre-section">Menus</h2>
+            <div id="grille-produits"></div>
+        </main>
+
+        <aside id="panier-panel" class="panier-ferme">
+            <div class="panier-header">
+                <h3>Ma commande</h3>
+                <button onclick="togglePanier()">✕</button>
+            </div>
+            <div id="panier-items"></div>
+            <div id="panier-footer" style="display:none">
+                <div class="ligne-total">
+                    <span>Total</span>
+                    <strong id="panier-total">0,00 €</strong>
+                </div>
+                <button class="btn-valider" onclick="allerValidation()">Valider ma commande →</button>
+            </div>
+        </aside>
+
+    </div>
+
+</div>
+
+<!-- modal menu -->
+<div id="modal-menu" style="display:none">
+    <div class="modal-inner">
+        <button class="btn-close" onclick="fermerModal()">✕</button>
+        <h3 id="modal-titre">Composer votre menu</h3>
+
+        <div class="etape" id="etape-accompagnement">
+            <h4>Accompagnement</h4>
+            <div id="options-accompagnement" class="options-grille"></div>
+        </div>
+
+        <div class="etape" id="etape-boisson">
+            <h4>Boisson</h4>
+            <div id="options-boisson" class="options-grille"></div>
+        </div>
+
+        <div class="etape" id="etape-sauce">
+            <h4>Sauce</h4>
+            <div id="options-sauce" class="options-grille"></div>
+        </div>
+
+        <button class="btn-valider" onclick="validerMenu()">Ajouter au panier</button>
+    </div>
+</div>
+
+<!-- ecran validation -->
+<div id="ecran-validation" style="display:none">
+    <div class="validation-card">
+        <h2>Votre numéro de commande</h2>
+        <p>Entrez un numéro pour récupérer votre commande au comptoir</p>
+        <label for="input-numero" class="sr-only">Numéro de commande</label>
+        <input type="number" id="input-numero" min="1" max="999" placeholder="42">
+        <div id="recap-articles"></div>
+        <div class="validation-actions">
+            <button onclick="retourMenu()" aria-label="Revenir au panier">← Retour</button>
+            <button class="btn-valider" onclick="confirmer()" aria-label="Confirmer la commande">Confirmer</button>
+        </div>
+    </div>
+</div>
+
+<!-- ticket -->
+<div id="ecran-ticket" style="display:none">
+    <div class="ticket-card">
+        <div class="ticket-top">
+            <h2>WAKDO</h2>
+            <p>Commande confirmée !</p>
+        </div>
+        <div class="ticket-numero">
+            <small>Numéro</small>
+            <big id="ticket-num"></big>
+        </div>
+        <div id="ticket-type"></div>
+        <div id="ticket-detail"></div>
+        <div id="ticket-total"></div>
+        <p>Temps d'attente estimé : <strong id="ticket-attente"></strong> min</p>
+        <button onclick="reset()" class="btn-valider">Nouvelle commande</button>
+    </div>
+</div>
+
+<script src="js/panier.js"></script>
+<script src="js/commande.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

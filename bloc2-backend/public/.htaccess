@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# tout ce qui n'est pas un fichier ou dossier existant et qui ne commence pas
+# par /api/ part sur index.php (le router principal back-office)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/api(/|$)
+RewriteRule ^ index.php [QSA,L]

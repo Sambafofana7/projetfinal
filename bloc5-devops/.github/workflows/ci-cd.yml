@@ -1,0 +1,41 @@
+name: Wakdo CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+
+  lint-php:
+    name: Verif syntaxe PHP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+      - name: lint
+        run: find bloc2-backend -name "*.php" -print0 | xargs -0 -n1 php -l
+
+  build:
+    name: Build images Docker
+    needs: lint-php
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build front
+        run: docker build -f bloc5-devops/docker/Dockerfile.frontend -t wakdo-front bloc1-frontend/
+      - name: build back
+        run: docker build -f bloc5-devops/docker/Dockerfile.backend -t wakdo-back bloc2-backend/
+
+  # TODO: deploy SSH vers le VPS quand les secrets seront configures
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Deploy SSH a brancher (VPS_HOST, VPS_USER, VPS_SSH_KEY)"
